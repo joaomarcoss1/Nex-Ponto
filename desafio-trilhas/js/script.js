@@ -202,9 +202,23 @@ formulario.addEventListener("submit", (evento) => {
 });
 
 /* ---------------------------------------------------------
+   Data de nascimento: fica cinza enquanto está vazia,
+   igual ao texto de exemplo dos outros campos
+   --------------------------------------------------------- */
+const campoNascimento = document.getElementById("nascimento");
+
+function atualizarCorDaData() {
+  campoNascimento.classList.toggle("campo__entrada--vazio", campoNascimento.value === "");
+}
+
+campoNascimento.addEventListener("input", atualizarCorDaData);
+
+/* ---------------------------------------------------------
    "Cancelar": limpa os campos, os erros e a mensagem
    --------------------------------------------------------- */
 formulario.addEventListener("reset", () => {
   camposValidados.forEach(limparErro);
   mensagemFormulario.hidden = true;
+  // o reset só apaga os valores depois deste evento, por isso o setTimeout
+  setTimeout(atualizarCorDaData);
 });

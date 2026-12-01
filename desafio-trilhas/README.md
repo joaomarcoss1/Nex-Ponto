@@ -2,6 +2,19 @@
 
 Página de inscrição do Programa Trilhas construída com **HTML**, **CSS** e **JavaScript** puro, seguindo o [design do Figma](https://www.figma.com/design/UDdhOBV1CdKDK6renT1FCb/Desafio-2---Trilhas-3?node-id=0-1).
 
+## Integrantes da dupla
+
+| Nome | GitHub |
+|---|---|
+| NOME DO INTEGRANTE 1 | [@usuario1](https://github.com/usuario1) |
+| NOME DO INTEGRANTE 2 | [@usuario2](https://github.com/usuario2) |
+
+## Prévia
+
+| Desktop | Validação | Celular |
+|---|---|---|
+| ![Página no desktop](docs/preview-desktop.png) | ![Mensagens de erro abaixo dos campos](docs/preview-erros.png) | ![Página no celular](docs/preview-celular.png) |
+
 ## Como abrir
 
 Não precisa instalar nada: basta abrir o arquivo `index.html` no navegador.
@@ -9,11 +22,13 @@ Não precisa instalar nada: basta abrir o arquivo `index.html` no navegador.
 ## Estrutura
 
 ```
-desafio-trilhas/
+desafio-2-trilhas/
 ├── index.html                    # estrutura da página e do formulário
 ├── assets/
 │   ├── ilustracao.svg            # ilustração exportada do Figma
-│   └── logo-trilhas-inova.svg    # logo exportado do Figma
+│   ├── logo-trilhas-inova.svg    # logo exportado do Figma
+│   └── favicon.svg               # ícone da aba do navegador
+├── docs/                         # imagens de prévia usadas neste README
 ├── css/style.css                 # estilos, estados de erro e responsividade
 └── js/script.js                  # validação e máscaras
 ```

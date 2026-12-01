@@ -193,8 +193,8 @@ img {
 }
 
 /* data vazia fica com a cor de placeholder */
-.campo__entrada[type="date"]:invalid,
-.campo__entrada[type="date"]:not(:focus):placeholder-shown {
+/* data ainda não escolhida (classe colocada pelo JavaScript) */
+.campo__entrada--vazio {
   color: var(--texto-terciario);
 }
 
