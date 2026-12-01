@@ -1,6 +1,6 @@
 /* =========================================================
    Desafio 2 - Formulário com validação
-   Campos validados: Nome completo, E-mail, CPF e Telefone
+   Campos validados: Nome completo, CPF, E-mail e Telefone
    ========================================================= */
 
 const formulario = document.getElementById("form-inscricao");
@@ -40,30 +40,19 @@ function cpfEhValido(cpf) {
 /* ---------------------------------------------------------
    Regras de cada campo
    Cada regra recebe o valor digitado e devolve:
-   - uma mensagem de erro (texto), quando algo está errado
+   - a mensagem de erro, quando algo está errado
    - "" (vazio), quando o valor está correto
    --------------------------------------------------------- */
 const regras = {
   nome(valor) {
     const nome = valor.trim();
 
-    if (nome === "") return "Informe seu nome completo.";
+    if (nome === "") return "Preencha o seu nome completo";
     if (!/^[A-Za-zÀ-ÖØ-öø-ÿ' ]+$/.test(nome)) {
-      return "O nome deve conter apenas letras.";
+      return "O nome deve conter apenas letras";
     }
     if (nome.split(/\s+/).length < 2) {
-      return "Informe nome e sobrenome.";
-    }
-    if (nome.length < 5) return "O nome deve ter pelo menos 5 letras.";
-    return "";
-  },
-
-  email(valor) {
-    const email = valor.trim();
-
-    if (email === "") return "Informe seu e-mail.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      return "Digite um e-mail válido, por exemplo: nome@exemplo.com.";
+      return "Insira seu nome e sobrenome";
     }
     return "";
   },
@@ -71,22 +60,30 @@ const regras = {
   cpf(valor) {
     const numeros = somenteNumeros(valor);
 
-    if (numeros === "") return "Informe seu CPF.";
-    if (numeros.length !== 11) return "O CPF deve ter 11 números.";
-    if (!cpfEhValido(numeros)) return "CPF inválido. Confira os números digitados.";
+    if (numeros === "") return "Preencha o seu CPF";
+    if (numeros.length !== 11) return "O CPF deve ter 11 números";
+    if (!cpfEhValido(numeros)) return "Insira um CPF válido";
+    return "";
+  },
+
+  email(valor) {
+    const email = valor.trim();
+
+    if (email === "") return "Preencha o seu e-mail";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      return "Insira um e-mail válido";
+    }
     return "";
   },
 
   telefone(valor) {
     const numeros = somenteNumeros(valor);
 
-    if (numeros === "") return "Informe seu telefone.";
-    if (numeros.length < 10 || numeros.length > 11) {
-      return "Digite o telefone com DDD, por exemplo: (98) 91234-5678.";
-    }
-    if (numeros.length === 11 && numeros[2] !== "9") {
-      return "Número de celular inválido: depois do DDD ele deve começar com 9.";
-    }
+    if (numeros === "") return "Preencha o seu telefone";
+    // DDD + 8 dígitos (fixo) ou DDD + 9 dígitos começando com 9 (celular)
+    const fixo = numeros.length === 10;
+    const celular = numeros.length === 11 && numeros[2] === "9";
+    if (!fixo && !celular) return "Insira um número de telefone válido";
     return "";
   },
 };
@@ -95,23 +92,15 @@ const regras = {
    Mostrar / esconder erros
    --------------------------------------------------------- */
 function mostrarErro(campo, mensagem) {
-  const container = campo.closest(".campo");
-  const textoErro = document.getElementById(`erro-${campo.id}`);
-
-  container.classList.add("campo--invalido");
-  container.classList.remove("campo--valido");
+  campo.closest(".campo").classList.add("campo--invalido");
   campo.setAttribute("aria-invalid", "true");
-  textoErro.textContent = mensagem;
+  document.getElementById(`erro-${campo.id}`).textContent = mensagem;
 }
 
 function limparErro(campo) {
-  const container = campo.closest(".campo");
-  const textoErro = document.getElementById(`erro-${campo.id}`);
-
-  container.classList.remove("campo--invalido");
-  container.classList.add("campo--valido");
+  campo.closest(".campo").classList.remove("campo--invalido");
   campo.removeAttribute("aria-invalid");
-  textoErro.textContent = "";
+  document.getElementById(`erro-${campo.id}`).textContent = "";
 }
 
 // Valida um campo e devolve true (válido) ou false (inválido)
@@ -126,72 +115,6 @@ function validarCampo(campo) {
   limparErro(campo);
   return true;
 }
-
-/* ---------------------------------------------------------
-   Eventos dos campos validados
-   - ao sair do campo (blur): valida
-   - ao digitar (input): se já tinha erro, revalida para o erro
-     sumir assim que a pessoa corrigir
-   --------------------------------------------------------- */
-const camposValidados = Object.keys(regras).map((id) => document.getElementById(id));
-
-camposValidados.forEach((campo) => {
-  campo.addEventListener("blur", () => {
-    // não acusa erro se a pessoa só passou pelo campo sem digitar nada
-    if (campo.value.trim() !== "" || campo.closest(".campo--invalido")) {
-      validarCampo(campo);
-    }
-  });
-
-  campo.addEventListener("input", () => {
-    if (campo.closest(".campo--invalido")) {
-      validarCampo(campo);
-    }
-  });
-});
-
-/* ---------------------------------------------------------
-   Envio do formulário
-   --------------------------------------------------------- */
-function mostrarMensagem(texto, tipo) {
-  mensagemFormulario.textContent = texto;
-  mensagemFormulario.className = `mensagem mensagem--${tipo}`;
-  mensagemFormulario.hidden = false;
-}
-
-formulario.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-
-  // valida todos (sem parar no primeiro) para mostrar todos os erros de uma vez
-  const resultados = camposValidados.map(validarCampo);
-  const primeiroInvalido = camposValidados[resultados.indexOf(false)];
-
-  if (primeiroInvalido) {
-    const total = resultados.filter((valido) => !valido).length;
-    mostrarMensagem(
-      total === 1
-        ? "Há 1 campo com erro. Corrija-o para continuar."
-        : `Há ${total} campos com erro. Corrija-os para continuar.`,
-      "erro"
-    );
-    primeiroInvalido.focus();
-    return;
-  }
-
-  mostrarMensagem("Tudo certo! Os dados foram preenchidos corretamente.", "sucesso");
-});
-
-// Botão "Cancelar": limpa os campos, os erros e a mensagem
-formulario.addEventListener("reset", () => {
-  camposValidados.forEach((campo) => {
-    const container = campo.closest(".campo");
-    container.classList.remove("campo--invalido", "campo--valido");
-    campo.removeAttribute("aria-invalid");
-    document.getElementById(`erro-${campo.id}`).textContent = "";
-  });
-
-  mensagemFormulario.hidden = true;
-});
 
 /* ---------------------------------------------------------
    Máscaras: formatam o valor enquanto a pessoa digita
@@ -210,50 +133,78 @@ const mascaras = {
   telefone(valor) {
     const numeros = somenteNumeros(valor).slice(0, 11);
 
-    if (numeros.length <= 2) return numeros.replace(/(\d+)/, "($1");
+    if (numeros.length === 0) return "";
+    if (numeros.length <= 2) return `(${numeros}`;
+    if (numeros.length <= 6) return `(${numeros.slice(0, 2)}) ${numeros.slice(2)}`;
     if (numeros.length <= 10) {
-      return numeros.replace(/(\d{2})(\d{0,4})(\d{0,4})/, (_, ddd, parte1, parte2) =>
-        `(${ddd}) ${parte1}${parte2 ? "-" + parte2 : ""}`
-      );
+      return `(${numeros.slice(0, 2)}) ${numeros.slice(2, 6)}-${numeros.slice(6)}`;
     }
-    return numeros.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
-  },
-
-  // 00000-000
-  cep(valor) {
-    return somenteNumeros(valor)
-      .slice(0, 8)
-      .replace(/(\d{5})(\d)/, "$1-$2");
+    return `(${numeros.slice(0, 2)}) ${numeros.slice(2, 7)}-${numeros.slice(7)}`;
   },
 };
 
-Object.keys(mascaras).forEach((id) => {
-  const campo = document.getElementById(id);
-  // a máscara roda antes da validação do evento "input", que foi registrada antes,
-  // por isso usamos a fase de captura
-  campo.addEventListener(
-    "input",
-    () => {
-      campo.value = mascaras[id](campo.value);
-    },
-    true
-  );
+/* ---------------------------------------------------------
+   Eventos dos campos validados
+   - ao digitar: aplica a máscara e, se o campo já estava com
+     erro, valida de novo para o erro sumir assim que for corrigido
+   - ao sair do campo (blur): valida
+   --------------------------------------------------------- */
+const camposValidados = Object.keys(regras).map((id) => document.getElementById(id));
+
+camposValidados.forEach((campo) => {
+  campo.addEventListener("input", () => {
+    if (mascaras[campo.id]) {
+      campo.value = mascaras[campo.id](campo.value);
+    }
+    if (campo.getAttribute("aria-invalid") === "true") {
+      validarCampo(campo);
+    }
+    mensagemFormulario.hidden = true;
+  });
+
+  campo.addEventListener("blur", () => {
+    // não acusa erro se a pessoa só passou pelo campo sem digitar nada
+    if (campo.value.trim() !== "") {
+      validarCampo(campo);
+    }
+  });
 });
 
 /* ---------------------------------------------------------
-   Upload: mostra o nome do arquivo escolhido
+   Envio do formulário ("Fazer inscrição")
    --------------------------------------------------------- */
-document.querySelectorAll(".upload__entrada").forEach((entrada) => {
-  const area = document.querySelector(`label[for="${entrada.id}"]`);
-  const texto = area.querySelector(".upload__texto");
+function mostrarMensagem(texto, tipo) {
+  mensagemFormulario.textContent = texto;
+  mensagemFormulario.className = `mensagem mensagem--${tipo}`;
+  mensagemFormulario.hidden = false;
+}
 
-  function atualizar() {
-    const arquivo = entrada.files[0];
-    texto.textContent = arquivo ? arquivo.name : texto.dataset.padrao;
-    area.classList.toggle("upload--selecionado", Boolean(arquivo));
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+
+  // valida todos os campos (sem parar no primeiro) para mostrar todos os erros de uma vez
+  const resultados = camposValidados.map(validarCampo);
+  const totalErros = resultados.filter((valido) => !valido).length;
+
+  if (totalErros > 0) {
+    // leva a pessoa até o primeiro campo com erro
+    camposValidados[resultados.indexOf(false)].focus();
+    mostrarMensagem(
+      totalErros === 1
+        ? "Corrija o campo destacado em vermelho para continuar."
+        : `Corrija os ${totalErros} campos destacados em vermelho para continuar.`,
+      "erro"
+    );
+    return;
   }
 
-  entrada.addEventListener("change", atualizar);
-  // o reset limpa os arquivos depois do evento, então esperamos um instante
-  formulario.addEventListener("reset", () => setTimeout(atualizar));
+  mostrarMensagem("Tudo certo! Seus dados foram preenchidos corretamente.", "sucesso");
+});
+
+/* ---------------------------------------------------------
+   "Cancelar": limpa os campos, os erros e a mensagem
+   --------------------------------------------------------- */
+formulario.addEventListener("reset", () => {
+  camposValidados.forEach(limparErro);
+  mensagemFormulario.hidden = true;
 });
