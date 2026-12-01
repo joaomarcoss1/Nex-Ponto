@@ -17,7 +17,9 @@ Página de inscrição do Programa Trilhas construída com **HTML**, **CSS** e *
 
 ## Como abrir
 
-Não precisa instalar nada: basta abrir o arquivo `index.html` no navegador.
+Não precisa instalar nada nem estar conectado à internet: basta abrir o arquivo `index.html` no navegador. A fonte Poppins já vem dentro do projeto, em `assets/fonts`.
+
+> Se você baixou o projeto em `.zip`, **extraia antes** (botão direito → "Extrair tudo"). Se abrir o `index.html` direto de dentro do zip, o navegador não encontra o CSS, o JS nem as imagens.
 
 ## Estrutura
 
@@ -27,7 +29,8 @@ desafio-2-trilhas/
 ├── assets/
 │   ├── ilustracao.svg            # ilustração exportada do Figma
 │   ├── logo-trilhas-inova.svg    # logo exportado do Figma
-│   └── favicon.svg               # ícone da aba do navegador
+│   ├── favicon.svg               # ícone da aba do navegador
+│   └── fonts/                    # fonte Poppins (400, 500 e 600) + licença
 ├── docs/                         # imagens de prévia usadas neste README
 ├── css/style.css                 # estilos, estados de erro e responsividade
 └── js/script.js                  # validação e máscaras

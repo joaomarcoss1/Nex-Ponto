@@ -1,4 +1,32 @@
 /* =========================================================
+   Fonte Poppins salva no projeto (funciona sem internet)
+   Licença: assets/fonts/OFL.txt
+   ========================================================= */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/poppins-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/poppins-600.woff2") format("woff2");
+}
+
+/* =========================================================
    Variáveis — valores tirados do Style Guide do Figma
    ========================================================= */
 :root {
