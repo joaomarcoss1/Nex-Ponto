@@ -326,7 +326,7 @@ main.container {
 /* ---------- Trilhas ---------- */
 .trilhas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
 }
 
@@ -491,6 +491,12 @@ main.container {
 /* =========================================================
    Responsividade
    ========================================================= */
+@media (max-width: 860px) {
+  .trilhas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 720px) {
   .introducao {
     padding: 32px 0 24px;

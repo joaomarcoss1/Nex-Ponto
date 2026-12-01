@@ -192,3 +192,68 @@ formulario.addEventListener("reset", () => {
 
   mensagemFormulario.hidden = true;
 });
+
+/* ---------------------------------------------------------
+   Máscaras: formatam o valor enquanto a pessoa digita
+   --------------------------------------------------------- */
+const mascaras = {
+  // 000.000.000-00
+  cpf(valor) {
+    return somenteNumeros(valor)
+      .slice(0, 11)
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+  },
+
+  // (00) 0000-0000 ou (00) 00000-0000
+  telefone(valor) {
+    const numeros = somenteNumeros(valor).slice(0, 11);
+
+    if (numeros.length <= 2) return numeros.replace(/(\d+)/, "($1");
+    if (numeros.length <= 10) {
+      return numeros.replace(/(\d{2})(\d{0,4})(\d{0,4})/, (_, ddd, parte1, parte2) =>
+        `(${ddd}) ${parte1}${parte2 ? "-" + parte2 : ""}`
+      );
+    }
+    return numeros.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+  },
+
+  // 00000-000
+  cep(valor) {
+    return somenteNumeros(valor)
+      .slice(0, 8)
+      .replace(/(\d{5})(\d)/, "$1-$2");
+  },
+};
+
+Object.keys(mascaras).forEach((id) => {
+  const campo = document.getElementById(id);
+  // a máscara roda antes da validação do evento "input", que foi registrada antes,
+  // por isso usamos a fase de captura
+  campo.addEventListener(
+    "input",
+    () => {
+      campo.value = mascaras[id](campo.value);
+    },
+    true
+  );
+});
+
+/* ---------------------------------------------------------
+   Upload: mostra o nome do arquivo escolhido
+   --------------------------------------------------------- */
+document.querySelectorAll(".upload__entrada").forEach((entrada) => {
+  const area = document.querySelector(`label[for="${entrada.id}"]`);
+  const texto = area.querySelector(".upload__texto");
+
+  function atualizar() {
+    const arquivo = entrada.files[0];
+    texto.textContent = arquivo ? arquivo.name : texto.dataset.padrao;
+    area.classList.toggle("upload--selecionado", Boolean(arquivo));
+  }
+
+  entrada.addEventListener("change", atualizar);
+  // o reset limpa os arquivos depois do evento, então esperamos um instante
+  formulario.addEventListener("reset", () => setTimeout(atualizar));
+});
