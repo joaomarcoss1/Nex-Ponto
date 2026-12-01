@@ -487,3 +487,54 @@ main.container {
   color: #ffffff;
   background-color: var(--cor-primaria);
 }
+
+/* =========================================================
+   Responsividade
+   ========================================================= */
+@media (max-width: 720px) {
+  .introducao {
+    padding: 32px 0 24px;
+  }
+
+  .introducao__titulo {
+    font-size: 1.625rem;
+  }
+
+  .formulario__secao {
+    padding: 24px 20px;
+  }
+
+  .grade--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .trilhas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .trilhas {
+    grid-template-columns: 1fr;
+  }
+
+  .trilha__cartao {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: auto;
+    text-align: left;
+  }
+
+  /* no celular o botão principal fica em cima */
+  .acoes {
+    flex-direction: column-reverse;
+  }
+
+  .botao {
+    width: 100%;
+  }
+}
