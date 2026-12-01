@@ -1,29 +1,36 @@
 /* =========================================================
-   Variáveis (cores, fontes e medidas usadas na página)
+   Variáveis — valores tirados do Style Guide do Figma
    ========================================================= */
 :root {
-  --cor-primaria: #2b2d78;
-  --cor-primaria-escura: #1e1f58;
-  --cor-destaque: #f9a826;
-  --cor-fundo: #f4f5fb;
-  --cor-superficie: #ffffff;
-  --cor-texto: #23243a;
-  --cor-texto-suave: #6b6d85;
-  --cor-borda: #d4d6e4;
-  --cor-erro: #d92d20;
-  --cor-erro-fundo: #fef3f2;
-  --cor-sucesso: #067647;
-  --cor-sucesso-fundo: #ecfdf3;
+  /* Brand */
+  --brand-laranja-claro: #f67841;
+  --brand-laranja: #f3541c;
+  --brand-laranja-escuro: #e43a12;
+  --brand-azul: #2135a6;
 
-  --fonte: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Text */
+  --texto-primario: #292524;
+  --texto-secundario: #57534e;
+  --texto-terciario: #8f8881;
+
+  /* Surface */
+  --superficie-primaria: #ffffff;
+  --superficie-secundaria: #fee7d6;
+  --superficie-desabilitada: #e7e5e4;
+
+  /* Stroke */
+  --borda-padrao: #d6d3d1;
+
+  /* Feedback */
+  --erro: #dc2626;
+
+  --fonte: "Poppins", sans-serif;
   --raio: 8px;
-  --raio-grande: 16px;
-  --sombra: 0 8px 24px rgba(43, 45, 120, 0.08);
   --transicao: 0.2s ease;
 }
 
 /* =========================================================
-   Reset básico
+   Reset
    ========================================================= */
 *,
 *::before,
@@ -35,84 +42,51 @@
 
 body {
   font-family: var(--fonte);
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--cor-texto);
-  background-color: var(--cor-fundo);
-  display: flex;
-  flex-direction: column;
+  color: var(--texto-primario);
+  background-color: var(--superficie-primaria);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================================
+   Layout em duas colunas (656px + restante)
+   ========================================================= */
+.pagina {
+  display: grid;
+  grid-template-columns: 656px 1fr;
   min-height: 100vh;
 }
 
-a {
-  color: var(--cor-primaria);
-  font-weight: 500;
+.area-formulario {
+  padding: 64px;
 }
 
-a:hover {
-  color: var(--cor-destaque);
-}
-
-.container {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-main.container {
-  flex: 1;
-  padding-bottom: 64px;
-}
-
-.obrigatorio {
-  color: var(--cor-erro);
-}
-
-/* =========================================================
-   Cabeçalho
-   ========================================================= */
-.cabecalho {
-  background-color: var(--cor-primaria);
-  padding: 20px 0;
-}
-
-.logo {
-  display: inline-flex;
+/* o lado azul fica fixo enquanto o formulário rola */
+.area-ilustracao {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
+  justify-content: center;
+  gap: 71px;
+  padding: 78px 32px 32px; /* deixa o conjunto na mesma altura do Figma */
+  background-color: var(--brand-azul);
 }
 
-.logo__icone {
-  width: 40px;
-  height: 40px;
+.area-ilustracao__imagem {
+  width: 500px;
+  margin-right: 12px; /* posição exata do Figma (x = 712) */
 }
 
-.logo__texto {
-  color: #ffffff;
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-}
-
-/* =========================================================
-   Introdução
-   ========================================================= */
-.introducao {
-  padding: 48px 0 32px;
-}
-
-.introducao__titulo {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--cor-primaria);
-  margin-bottom: 12px;
-}
-
-.introducao__texto {
-  color: var(--cor-texto-suave);
-  max-width: 640px;
+.area-ilustracao__logo {
+  width: 212px;
+  margin-left: 36px; /* posição exata do Figma (x = 880) */
 }
 
 /* =========================================================
@@ -121,292 +95,196 @@ main.container {
 .formulario {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 48px;
+  max-width: 528px;
 }
 
-.formulario__secao {
-  border: none;
-  background-color: var(--cor-superficie);
-  border-radius: var(--raio-grande);
-  box-shadow: var(--sombra);
-  padding: 32px;
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.formulario__titulo-secao {
-  float: left; /* faz a legend ficar dentro do card */
-  width: 100%;
-  font-size: 1.25rem;
+.cabecalho__titulo {
+  font-size: 24px;
   font-weight: 600;
-  color: var(--cor-primaria);
-  padding-bottom: 12px;
-  margin-bottom: 24px;
-  border-bottom: 2px solid var(--cor-fundo);
+  line-height: 30px;
+  color: var(--texto-primario);
 }
 
-.formulario__titulo-secao + * {
-  clear: both;
+.cabecalho__texto {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--texto-secundario);
 }
 
-.formulario__descricao {
-  color: var(--cor-texto-suave);
-  margin-bottom: 16px;
+/* ---------- Seção ---------- */
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: none;
 }
 
-.grade {
-  display: grid;
-  gap: 20px 24px;
+.secao__titulo {
+  float: left; /* faz o gap do flex valer também para a legend */
+  width: 100%;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--texto-primario);
 }
 
-.grade--2 {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.grade + .campo--inteiro,
-.campo--inteiro + .grade {
-  margin-top: 20px;
-}
-
-/* ---------- Campo ---------- */
+/* ---------- Campo (label + input + erro) ---------- */
 .campo {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .campo__rotulo {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--texto-secundario);
 }
 
 .campo__entrada {
   width: 100%;
   height: 48px;
-  padding: 0 16px;
-  font: inherit;
-  font-size: 0.9375rem;
-  color: var(--cor-texto);
-  background-color: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--texto-primario);
+  background-color: var(--superficie-primaria);
+  border: 1px solid var(--borda-padrao);
   border-radius: var(--raio);
   transition: border-color var(--transicao), box-shadow var(--transicao);
 }
 
 .campo__entrada::placeholder {
-  color: #a3a5b8;
+  color: var(--texto-terciario);
 }
 
 .campo__entrada:hover {
-  border-color: var(--cor-texto-suave);
+  border-color: var(--texto-terciario);
 }
 
 .campo__entrada:focus {
   outline: none;
-  border-color: var(--cor-primaria);
-  box-shadow: 0 0 0 3px rgba(43, 45, 120, 0.15);
+  border-color: var(--brand-laranja);
+  box-shadow: 0 0 0 3px var(--superficie-secundaria);
 }
 
+/* select com a seta (triângulo) do design */
 .campo__entrada--select {
   appearance: none;
   cursor: pointer;
-  padding-right: 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6d85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 8h14l-7 8z' fill='%238f8881'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 14px center;
-  background-size: 18px;
+  background-position: right 16px center;
+  background-size: 24px;
 }
 
 .campo__entrada--select:invalid {
-  color: #a3a5b8;
+  color: var(--texto-terciario);
 }
 
-/* ---------- Estado de erro ---------- */
+/* data vazia fica com a cor de placeholder */
+.campo__entrada[type="date"]:invalid,
+.campo__entrada[type="date"]:not(:focus):placeholder-shown {
+  color: var(--texto-terciario);
+}
+
+/* ---------- Estado de erro (igual ao campo E-mail do Figma) ---------- */
 .campo--invalido .campo__entrada {
-  border-color: var(--cor-erro);
-  background-color: var(--cor-erro-fundo);
+  border: 2px solid var(--erro);
+  padding: 11px 15px; /* compensa a borda mais grossa */
 }
 
 .campo--invalido .campo__entrada:focus {
-  box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.15);
-}
-
-.campo--invalido .campo__rotulo {
-  color: var(--cor-erro);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 
 .campo__erro {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--erro);
+}
+
+.campo__erro:empty {
   display: none;
-  align-items: flex-start;
-  gap: 6px;
-  font-size: 0.8125rem;
-  color: var(--cor-erro);
 }
 
-.campo__erro::before {
-  content: "!";
-  flex-shrink: 0;
-  display: inline-grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: #ffffff;
-  background-color: var(--cor-erro);
-  border-radius: 50%;
-}
-
-.campo--invalido .campo__erro {
-  display: flex;
-}
-
-/* ---------- Estado válido ---------- */
-.campo--valido .campo__entrada {
-  border-color: var(--cor-sucesso);
-}
-
-/* ---------- Upload de arquivos ---------- */
-.upload {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 28px 16px;
-  text-align: center;
-  color: var(--cor-texto-suave);
-  border: 2px dashed var(--cor-borda);
-  border-radius: var(--raio);
-  cursor: pointer;
-  transition: border-color var(--transicao), background-color var(--transicao);
-}
-
-.upload:hover {
-  border-color: var(--cor-primaria);
-  background-color: var(--cor-fundo);
-}
-
-.upload__icone {
-  width: 28px;
-  height: 28px;
-  color: var(--cor-primaria);
-}
-
-.upload__texto {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--cor-texto);
-  word-break: break-word;
-}
-
-.upload__dica {
-  font-size: 0.8125rem;
-}
-
-/* esconde o input mas mantém acessível para teclado e leitores de tela */
-.upload__entrada {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  overflow: hidden;
-}
-
-.upload__entrada:focus-visible + .upload,
-.campo:has(.upload__entrada:focus-visible) .upload {
-  outline: 3px solid rgba(43, 45, 120, 0.35);
-  outline-offset: 2px;
-}
-
-.upload--selecionado {
-  border-style: solid;
-  border-color: var(--cor-sucesso);
-  background-color: var(--cor-sucesso-fundo);
-}
-
-/* ---------- Trilhas ---------- */
-.trilhas {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-}
-
-.trilha {
-  cursor: pointer;
-}
-
-.trilha__entrada {
-  position: absolute;
-  opacity: 0;
-}
-
-.trilha__cartao {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  height: 100%;
-  min-height: 132px;
-  padding: 20px 12px;
-  text-align: center;
-  border: 2px solid var(--cor-borda);
-  border-radius: var(--raio);
-  transition: border-color var(--transicao), background-color var(--transicao), transform var(--transicao);
-}
-
-.trilha:hover .trilha__cartao {
-  border-color: var(--cor-primaria);
-  transform: translateY(-2px);
-}
-
-.trilha__icone {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  font-weight: 700;
-  color: var(--cor-primaria);
-  background-color: var(--cor-fundo);
-  border-radius: 50%;
-}
-
-.trilha__nome {
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.trilha__entrada:checked + .trilha__cartao {
-  border-color: var(--cor-primaria);
-  background-color: var(--cor-primaria);
-  color: #ffffff;
-}
-
-.trilha__entrada:checked + .trilha__cartao .trilha__icone {
-  background-color: var(--cor-destaque);
-  color: var(--cor-primaria-escura);
-}
-
-.trilha__entrada:focus-visible + .trilha__cartao {
-  outline: 3px solid rgba(43, 45, 120, 0.35);
-  outline-offset: 2px;
-}
-
-/* ---------- Termos ---------- */
+/* ---------- Checkbox de termos ---------- */
 .termos {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 0.9375rem;
   cursor: pointer;
 }
 
 .termos__entrada {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  accent-color: var(--cor-primaria);
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  opacity: 0;
   cursor: pointer;
+}
+
+.termos__caixa {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.termos__caixa::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid var(--borda-padrao);
+  border-radius: 5px;
+  background-color: var(--superficie-primaria);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px;
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.termos:hover .termos__caixa::before {
+  border-color: var(--texto-terciario);
+}
+
+.termos__entrada:checked + .termos__caixa::before {
+  border-color: var(--brand-laranja-escuro);
+  background-color: var(--brand-laranja-escuro);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+}
+
+.termos__entrada:focus-visible + .termos__caixa::before {
+  box-shadow: 0 0 0 3px var(--superficie-secundaria);
+  border-color: var(--brand-laranja);
+}
+
+.termos__texto {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--texto-secundario);
+}
+
+.link {
+  font-weight: 500;
+  color: var(--brand-laranja-escuro);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
 }
 
 /* ---------- Botões ---------- */
@@ -414,128 +292,135 @@ main.container {
   display: flex;
   justify-content: flex-end;
   gap: 16px;
+  padding-top: 16px;
 }
 
 .botao {
-  min-width: 180px;
-  height: 52px;
-  padding: 0 28px;
-  font: inherit;
-  font-weight: 600;
+  height: 48px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
   border-radius: var(--raio);
   cursor: pointer;
-  transition: background-color var(--transicao), color var(--transicao), transform var(--transicao);
-}
-
-.botao:active {
-  transform: scale(0.98);
+  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
 }
 
 .botao:focus-visible {
-  outline: 3px solid rgba(43, 45, 120, 0.35);
+  outline: 3px solid var(--brand-laranja-claro);
   outline-offset: 2px;
 }
 
 .botao--primario {
-  color: #ffffff;
-  background-color: var(--cor-primaria);
-  border: 2px solid var(--cor-primaria);
+  color: var(--superficie-primaria);
+  background-color: var(--brand-laranja-escuro);
+  border: 1px solid var(--brand-laranja-escuro);
 }
 
 .botao--primario:hover {
-  background-color: var(--cor-primaria-escura);
-  border-color: var(--cor-primaria-escura);
+  background-color: var(--brand-laranja);
+  border-color: var(--brand-laranja);
 }
 
 .botao--secundario {
-  color: var(--cor-primaria);
-  background-color: transparent;
-  border: 2px solid var(--cor-primaria);
+  color: var(--brand-laranja-escuro);
+  background-color: var(--superficie-primaria);
+  border: 1px solid var(--brand-laranja-escuro);
 }
 
 .botao--secundario:hover {
-  background-color: var(--cor-primaria);
-  color: #ffffff;
+  background-color: var(--superficie-secundaria);
 }
 
-/* ---------- Mensagem geral do formulário ---------- */
+/* ---------- Mensagem geral após o envio ---------- */
 .mensagem {
-  padding: 16px 20px;
-  font-weight: 500;
+  margin-top: -24px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 20px;
   border-radius: var(--raio);
 }
 
 .mensagem--sucesso {
-  color: var(--cor-sucesso);
-  background-color: var(--cor-sucesso-fundo);
-  border: 1px solid #abefc6;
+  color: #166534;
+  background-color: #dcfce7;
 }
 
 .mensagem--erro {
-  color: var(--cor-erro);
-  background-color: var(--cor-erro-fundo);
-  border: 1px solid #fecdca;
-}
-
-/* =========================================================
-   Rodapé
-   ========================================================= */
-.rodape {
-  padding: 24px;
-  text-align: center;
-  font-size: 0.875rem;
-  color: #ffffff;
-  background-color: var(--cor-primaria);
+  color: var(--erro);
+  background-color: #fee2e2;
 }
 
 /* =========================================================
    Responsividade
    ========================================================= */
-@media (max-width: 860px) {
-  .trilhas {
-    grid-template-columns: repeat(3, 1fr);
+
+/* telas um pouco menores: ilustração diminui junto com a coluna */
+@media (max-width: 1100px) {
+  .pagina {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .area-formulario {
+    padding: 48px;
+  }
+
+  .area-ilustracao {
+    padding: 32px;
+  }
+
+  .area-ilustracao__imagem {
+    width: 100%;
+    max-width: 400px;
+    margin-right: 0;
+  }
+
+  .area-ilustracao__logo {
+    margin-left: 0;
   }
 }
 
-@media (max-width: 720px) {
-  .introducao {
-    padding: 32px 0 24px;
-  }
-
-  .introducao__titulo {
-    font-size: 1.625rem;
-  }
-
-  .formulario__secao {
-    padding: 24px 20px;
-  }
-
-  .grade--2 {
+/* tablet e celular: ilustração vai para o topo e o formulário fica embaixo */
+@media (max-width: 768px) {
+  .pagina {
     grid-template-columns: 1fr;
   }
 
-  .trilhas {
-    grid-template-columns: repeat(2, 1fr);
+  .area-ilustracao {
+    position: static;
+    order: -1;
+    height: auto;
+    gap: 24px;
+    padding: 32px 24px;
+  }
+
+  .area-ilustracao__imagem {
+    max-width: 240px;
+  }
+
+  .area-ilustracao__logo {
+    width: 170px;
+  }
+
+  .area-formulario {
+    padding: 40px 24px 56px;
+  }
+
+  .formulario {
+    margin: 0 auto;
   }
 }
 
 @media (max-width: 480px) {
-  .container {
-    padding: 0 16px;
+  .area-formulario {
+    padding: 32px 16px 48px;
   }
 
-  .trilhas {
-    grid-template-columns: 1fr;
+  .formulario {
+    gap: 40px;
   }
 
-  .trilha__cartao {
-    flex-direction: row;
-    justify-content: flex-start;
-    min-height: auto;
-    text-align: left;
-  }
-
-  /* no celular o botão principal fica em cima */
   .acoes {
     flex-direction: column-reverse;
   }
